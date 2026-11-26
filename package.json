@@ -1,0 +1,105 @@
+{
+  "name": "controller-mapping",
+  "productName": "Controller Mapping",
+  "version": "0.5.19",
+  "private": true,
+  "type": "module",
+  "description": "Personal iPad controller mapping desktop workbench",
+  "author": "Controller Mapping",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "electron": "electron .",
+    "build": "tsc --noEmit && vite build",
+    "build:icons": "node scripts/build-icons.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:shell": "node --test electron/*.test.cjs tests/session-status.test.mjs",
+    "build:backend": "node scripts/build-backend.mjs",
+    "build:native": "node scripts/build-native.mjs",
+    "package:dir": "npm run build:icons && npm run build && npm run build:native && npm run build:backend && electron-builder --dir --win --x64",
+    "package:win": "npm run build:icons && npm run build && npm run build:native && npm run build:backend && electron-builder --win nsis --x64",
+    "qa:electron": "node scripts/electron-smoke.mjs"
+  },
+  "dependencies": {
+    "image-size": "2.0.4",
+    "lucide-react": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ws": "8.22.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "45.2.1",
+    "electron-builder": "26.18.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  },
+  "build": {
+    "appId": "local.controller.mapping",
+    "productName": "Controller Mapping",
+    "executableName": "Controller Mapping",
+    "asar": true,
+    "directories": {
+      "output": "release/0.5.19"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!electron/**/*.test.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "build-backend/mapper-backend",
+        "to": "backend"
+      },
+      {
+        "from": "profiles/nba2k-allstar-mini6-controller-layout.json",
+        "to": "profiles/nba2k-allstar-mini6-controller-layout.json"
+      },
+      {
+        "from": "vendor/iphonemirror",
+        "to": "mirror-runtime"
+      },
+      {
+        "from": "vendor/iphonemirror/iPhoneMirror.UsbConfigurationSwitch.exe",
+        "to": "backend/iPhoneMirror.UsbConfigurationSwitch.exe"
+      },
+      {
+        "from": "vendor/iphonemirror/libusb0.dll",
+        "to": "backend/libusb0.dll"
+      },
+      {
+        "from": "native/iphonemirror-core",
+        "to": "native-source"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-assets/icon.ico",
+      "signExecutable": false,
+      "artifactName": "Controller-Mapping-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Controller Mapping",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+artifacts/
+profiles/private-*.json
+node_modules/
+dist/
+release/
+build-backend/
+build-native/
+build-tools/native-usb/cmake/
+build-tools/native-usb/downloads/
+build-tools/native-usb/ninja/
+build-tools/native-usb/toolchain/
+.electron-user-data/
+*.tsbuildinfo
+
+# Local runtime and crash artifacts
+0
+NVIDIA Corporation/
+Thumbs.db
+.DS_Store
+
+# Downloaded diagnostic binaries and symbols
+scripts/native-wdm/prepared/
+*.pdb

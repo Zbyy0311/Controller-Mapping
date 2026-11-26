@@ -1,0 +1,448 @@
+{
+  "sourceHash": "30274b1bd493a42eac70dda2a4f6006ffc5b0856d838ac9f559c4ec092d2ab07",
+  "sha256": "745df50b675b015d0d98d5531b19ffcc941db164f9de94ec9a09118ae1adc9e2",
+  "bytes": 1306624,
+  "apiVersion": 18,
+  "sharedMuxApiVersion": 1,
+  "builtAt": "2026-11-08T06:43:31.323Z",
+  "configurationHelper": {
+    "sha256": "a8c1e469c371102010adf75c98171ae9980e87483645f25a0c42c48b0e168a88",
+    "bytes": 512000
+  },
+  "sourceDirectory": "native/iphonemirror-core",
+  "sourceFiles": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "fda168ee02af8be7943f8b106e07aecd2fff12381dfb55bca6ff19e258eff10d"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f8715195ff49bb870a921b8180e1f41ba8122618bd8bed312f5c1d758d5448c5"
+    },
+    {
+      "path": "src/Core/CMakeLists.txt",
+      "sha256": "345d91bb5d2fda829b7e6b7444ff54852b462db5d7e472c5c446f74df52c83b8"
+    },
+    {
+      "path": "src/Core/include/iPhoneMirror/CoreApi.h",
+      "sha256": "246684b2f01ac830f4fb6d0ef9262c787585134cec5c42a03fbdf20d3146bda8"
+    },
+    {
+      "path": "src/Core/resources/iPhoneMirror.Core.rc",
+      "sha256": "7fa5e2412728b3fa27412aa396276c3dc7f927313d4b22a75adae8eb9b208bc8"
+    },
+    {
+      "path": "src/Core/src/Audio/WasapiRenderer.cpp",
+      "sha256": "a7ad2824c44470625d82fc9113e502fa549c5fdd709a485d147a41571b7ec6da"
+    },
+    {
+      "path": "src/Core/src/Audio/WasapiRenderer.h",
+      "sha256": "ee0839420c54591be6f1c15e229cc0341fa0152fa83083def0f83717f8bea11b"
+    },
+    {
+      "path": "src/Core/src/Capture/CaptureSession.cpp",
+      "sha256": "973b290e43ee2cf0dd2b0c2e67abdb8bef36bb6c2254fea16bc62b65168fbfc6"
+    },
+    {
+      "path": "src/Core/src/Capture/CaptureSession.h",
+      "sha256": "5656dfdefaf893d206506eba8a732406db883cf2f45ac0f7b563fd74a56a3821"
+    },
+    {
+      "path": "src/Core/src/Capture/DecoderSwitchCoordinator.h",
+      "sha256": "baf840bc6afd8d6b895c36020ebdb9508912f9178a63544875af2a2320d4fce7"
+    },
+    {
+      "path": "src/Core/src/Capture/ICaptureSession.h",
+      "sha256": "3b784d616ffa726c2dfea8c31b7200e8f34627f09462adeb9bda1137af2c1900"
+    },
+    {
+      "path": "src/Core/src/Capture/SessionMuxBridge.cpp",
+      "sha256": "0002a20cdbec8a7e775f2b121a0f2e88d20270acc00a31c562c2c49ce5922cdb"
+    },
+    {
+      "path": "src/Core/src/Capture/SessionMuxBridge.h",
+      "sha256": "6dd30195bf28d94b978fd1f3c84c9a3b25d3ca90ab2786643590383564ddfdf5"
+    },
+    {
+      "path": "src/Core/src/Capture/UsbConfigurationRestorePolicy.h",
+      "sha256": "2e3357b505020804aace7a3a8d6093b2d87b10651035875a6777164001af050c"
+    },
+    {
+      "path": "src/Core/src/Capture/WirelessCaptureSession.cpp",
+      "sha256": "808fc6e3be92f7e10d55a09476c915dfaddac4484c8546348f31c8c6bdbe57d9"
+    },
+    {
+      "path": "src/Core/src/Capture/WirelessCaptureSession.h",
+      "sha256": "fac582aa2ac62bbe3e28284f52b740e6428dc08d1c3a6a887f6718951192af30"
+    },
+    {
+      "path": "src/Core/src/Capture/WirelessReceiverHub.cpp",
+      "sha256": "ac6b96df4e383800d9e94a9a7a31d68cf114041afd7f2b008a15b0fde9c0d0e8"
+    },
+    {
+      "path": "src/Core/src/Capture/WirelessReceiverHub.h",
+      "sha256": "62c13f9158d1552d2c1daba015ab01246030f2aee900bb8ee37e453cdec0d55e"
+    },
+    {
+      "path": "src/Core/src/CoreApi.cpp",
+      "sha256": "28b1fc9180668e0393ab6074b74aaaa33142284672c3cdd9a615c00049b89678"
+    },
+    {
+      "path": "src/Core/src/Device/AppleUsbDiscovery.cpp",
+      "sha256": "2f6f634f3873c86a016595e5a489accffc1e0a97eaf84f187aebc971a90c5846"
+    },
+    {
+      "path": "src/Core/src/Device/AppleUsbDiscovery.h",
+      "sha256": "e12bcf37032c7d4d6cf0c2254182882203247a5a72d5a3919ca2fc4be1c0b692"
+    },
+    {
+      "path": "src/Core/src/Device/DeviceManager.cpp",
+      "sha256": "46aa9c2ae812fa247441441e6fd93007974730ad173d4cde85f2df0b22359660"
+    },
+    {
+      "path": "src/Core/src/Device/DeviceManager.h",
+      "sha256": "5d3d4e711b3ff0bdd6826888b7d9c02e8f60a70f71897ce22355d0e9275ff116"
+    },
+    {
+      "path": "src/Core/src/Device/LibUsb0DeviceMode.cpp",
+      "sha256": "27f2d4af10fd8aa4fef0ac5b5fdc068aa67818d188d7914f3e9a0e5338ce8921"
+    },
+    {
+      "path": "src/Core/src/Device/LibUsb0DeviceModePolicy.h",
+      "sha256": "c85a96708aeffc8305642fa040a0e815b8fbaf087efc8f74e6918a9d908c5380"
+    },
+    {
+      "path": "src/Core/src/Logging.cpp",
+      "sha256": "a1d909e90c3b886b040d096d498c0b301f66f4f488fdd82eb04c62c490e38550"
+    },
+    {
+      "path": "src/Core/src/Logging.h",
+      "sha256": "02155eb9e6fb7ce855671ea425379fd5a0c3a66c57626bc7c3e91b0da8d04a6b"
+    },
+    {
+      "path": "src/Core/src/Media/CoreMedia.cpp",
+      "sha256": "7bae563c456f744cb77f64fa3a4a62b5f911879b5a50da049d1f302a3d109617"
+    },
+    {
+      "path": "src/Core/src/Media/CoreMedia.h",
+      "sha256": "2158e45386f434391e1ebda2f67fc6bf98ca957aace292007e45840c9c7e52a2"
+    },
+    {
+      "path": "src/Core/src/Media/H264.cpp",
+      "sha256": "2367ef434a3922132fe24096e50c83d3a0c7b580036db44fff19468e52a74601"
+    },
+    {
+      "path": "src/Core/src/Media/H264.h",
+      "sha256": "e2ff5a9657839cbbde7111eff34cd1d58d8a9464349af9675b4864738500d85e"
+    },
+    {
+      "path": "src/Core/src/Media/MediaFoundationDecoder.cpp",
+      "sha256": "90f4bd9d3c36bb7f6aed800378ec714bc71b876c1758e84bad3acd5d0fb5eb37"
+    },
+    {
+      "path": "src/Core/src/Media/MediaFoundationDecoder.h",
+      "sha256": "38034eb9d9fb903474a78f09f6e88a86423d9522369a2cef6f9a3ed9ab52f097"
+    },
+    {
+      "path": "src/Core/src/Protocol/Plist.cpp",
+      "sha256": "8b2b020ea5eb934ece6d147c058251ee0ad4c6dd5a1d2ef7070d07e129bf093a"
+    },
+    {
+      "path": "src/Core/src/Protocol/Plist.h",
+      "sha256": "1032f4cec2374c28bdde0df783b0912782628eb5acdaff29669922691a84f3c9"
+    },
+    {
+      "path": "src/Core/src/Protocol/QuickTimePacket.cpp",
+      "sha256": "2ad0e1b14a7470ca21719342032e3a8f1b7494fa8597e65d60e38c604b1e8cb1"
+    },
+    {
+      "path": "src/Core/src/Protocol/QuickTimePacket.h",
+      "sha256": "b98bdb0834ea863f9e72b4dced868800cc13e3644dbdd18279872c5ffe202548"
+    },
+    {
+      "path": "src/Core/src/Protocol/QuickTimeSession.cpp",
+      "sha256": "ae63d317f418cd5929d69c0716a5ad1c15360b5ebacd9c05008f50936c0999e8"
+    },
+    {
+      "path": "src/Core/src/Protocol/QuickTimeSession.h",
+      "sha256": "7da29499d58172014f538f90dd48de2fc87b7017e7cd6cd5d2af306a0c12b9b6"
+    },
+    {
+      "path": "src/Core/src/Renderer/D3D11PreviewRenderer.cpp",
+      "sha256": "19f25e4c6791e890d38454098ec7084022309402fd544c004b71cf907890dfd8"
+    },
+    {
+      "path": "src/Core/src/Renderer/D3D11PreviewRenderer.h",
+      "sha256": "2f9af41dceb6d0d8082783f22a72cfbefa7bf12e745df65af9c79af21c8e853e"
+    },
+    {
+      "path": "src/Core/src/Renderer/OutputModeState.h",
+      "sha256": "c0948abf2ad87c167c304c8e374eeaa16e0817876358c301fd589b1422a52512"
+    },
+    {
+      "path": "src/Core/src/Transport/AppleUsbIdentityCache.h",
+      "sha256": "644a0b67deddba017d201ad453cd1a03c6edd7989fce2fc4ff6dc2da3088ba69"
+    },
+    {
+      "path": "src/Core/src/Transport/AppleUsbSelection.cpp",
+      "sha256": "500f8b0c9ad88aac3069dffba7cb7cd4869c776e1ccfbe47532b47aac482c1bb"
+    },
+    {
+      "path": "src/Core/src/Transport/InitialUsbConfiguration.h",
+      "sha256": "47bd57708ca77097bb51fc5d5f5addfa4be1ee621705945c7cfadab6f69211ee"
+    },
+    {
+      "path": "src/Core/src/Transport/LibUsb0Readiness.h",
+      "sha256": "c6d8c8bcf136049b1062e64371bf2813b64409dba7be416f7c67145313724cf2"
+    },
+    {
+      "path": "src/Core/src/Transport/LibUsb0Transport.cpp",
+      "sha256": "67f65b7d3961a168e724bfc065196dbf640fa84d7136bfd6fa3eba3a1d4156f3"
+    },
+    {
+      "path": "src/Core/src/Transport/LibUsb0Transport.h",
+      "sha256": "6548b81504b9716cbeef03c6f59a1eaa36f9f4d79dd93173e5790f58e5fb174f"
+    },
+    {
+      "path": "src/Core/src/Transport/QtUsbTransport.cpp",
+      "sha256": "bb9c5a0c39c1f32731eb7960dc9d3e9cbb185d97f8053f92250f02299f4eacfd"
+    },
+    {
+      "path": "src/Core/src/Transport/QtUsbTransport.h",
+      "sha256": "20ba17099b7b6c00127a5130fc7d97735e6ea864e28fb40466dd1f8bfcf9b615"
+    },
+    {
+      "path": "src/Core/src/Transport/Socket.cpp",
+      "sha256": "da5e1097fac9feeadd7ec894f09884150befc857065b0e0278bccf774c179ebb"
+    },
+    {
+      "path": "src/Core/src/Transport/Socket.h",
+      "sha256": "e8e4a7cc6d36a223ebf14cb010ed9c5a8a26f6b98721472aef0d165a0e01dfcc"
+    },
+    {
+      "path": "src/Core/src/Transport/UsbDkDeviceCatalog.cpp",
+      "sha256": "eb003f4bc8b903e654a6e1c6e4b05f208913b30ded3dfd20585553c5216843db"
+    },
+    {
+      "path": "src/Core/src/Transport/UsbDkDeviceCatalog.h",
+      "sha256": "9f94c33b0cb2891500170b191b5e86741b664a939c9daa95b5873cad8a42f326"
+    },
+    {
+      "path": "src/Core/src/Transport/UsbInterfaceTransitionPolicy.h",
+      "sha256": "2717535b49908ae1e8b65875d590bbf745b8632e11dd1f5ae9a7dc11914d48d0"
+    },
+    {
+      "path": "src/Core/src/Transport/UsbMuxClient.cpp",
+      "sha256": "4afbbc226eff2b6d68c6fd93081e51b566982a94915d129adb0fc1fc407305cc"
+    },
+    {
+      "path": "src/Core/src/Transport/UsbMuxClient.h",
+      "sha256": "f4a17ab456057b199c0fae641bdeb2513989f4c20bfe94ecd22c123025572a6c"
+    },
+    {
+      "path": "src/Core/tests/CoreTests.cpp",
+      "sha256": "c823d6eed3e0dc7ad31c967dc5e8435a37c3111d93836dace61540a9d6054c14"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/afmt-reply",
+      "sha256": "22e13c9b6643a9a810da65d3b224b0a3bef7fa60c7e8e0bcc64c5b1987ecbaed"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/afmt-request",
+      "sha256": "47bb711377e6fe717f5209b7a410689f731e88536b6e32238d30ac0dda37e1ea"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/asyn-eat",
+      "sha256": "40fc477072bee6093dad2568183770d18fc598fbbaacf1c3b30ffb3cdd16f605"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/asyn-feed",
+      "sha256": "fa246a5cf1a264ae6e745b41faf60a391b2ceef6fdd7c65a22e2edcb3296f566"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/clok-request",
+      "sha256": "246d54f5d1b30043859ee796a48f6f18a253b5b764345c09f0dbeeb008f6793a"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/cvrp-request",
+      "sha256": "b414f045e50c741b843dd7746f6a1f561a94c8a33fc1191b1bea2267a2a6be27"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/cwpa-request1",
+      "sha256": "1458e3733048f51c0b2e844532e352a01bfed9742951fb8d83a596f0e204aa8f"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/LICENSE",
+      "sha256": "d368be6f632f8f928369c6f1923cf2f884a1ae42a5f0dd218acd96f9bcfa75b4"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/og-request",
+      "sha256": "d68a89943b0715b8e3fc673712ab8c744d6d788c94b9900713cdd52f2695e9fc"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/skew-request",
+      "sha256": "52b77a4ac74385280b868886407ce0add04c6bb62277457e28b7a31ea6b597dd"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/stop-request",
+      "sha256": "bf223714bba2880125de0ee93567f7efeba1e806db75d5370640bf49f3b26b8e"
+    },
+    {
+      "path": "src/Core/tests/fixtures/quicktime_video_hack/time-request1",
+      "sha256": "ebf679476d2a2d08777fc8fd97ee7250db572e69fbdac62c2d88ca15957bb2b4"
+    },
+    {
+      "path": "src/Core/tests/fixtures/README.md",
+      "sha256": "6473028fc6f39aff863bd1e1c2c3908a2b3dd53524e1efd3bf321c86c5aa5db9"
+    },
+    {
+      "path": "src/Core/tests/InitialUsbConfigurationTests.cpp",
+      "sha256": "85010629942020de25e420e82e5b071ebe1a60492575f175d9864daa9e3eb4d0"
+    },
+    {
+      "path": "src/Core/tests/LibUsb0DeviceModePolicyTests.cpp",
+      "sha256": "c3c6500750ac54913d56d0828405bd5448bba3fb73091dcd988fec589565386e"
+    },
+    {
+      "path": "src/Core/tests/LibUsb0MuxLifecycleTests.cpp",
+      "sha256": "954ecb732ee1dbeb80758652cebf7ce62be3da905a4d9176213679f30152636e"
+    },
+    {
+      "path": "src/Core/tests/OutputModeStateTests.cpp",
+      "sha256": "f1ce9db76c298a4cce02b714ff334aefcea573663dc6efb4593527eb55352787"
+    },
+    {
+      "path": "src/Core/tests/QtUsbLifecycleTests.cpp",
+      "sha256": "36634ce6e1354d878045839664ffbbf3562d0104e881ccc754fa48066c3caa10"
+    },
+    {
+      "path": "src/Core/tests/SessionMuxBridgeTests.cpp",
+      "sha256": "43178406db2b6da08207b8ac56f9c0dfb1a8468ef7a5e36d1620e7ed5e5aef6c"
+    },
+    {
+      "path": "src/Core/tests/UsbConfigurationRestorePolicyTests.cpp",
+      "sha256": "f86558cc8cefe5c44b048c51f9c9698b817d67433d866163dc9fd5a456375882"
+    },
+    {
+      "path": "src/Core/tests/UsbDkDeviceCatalogTests.cpp",
+      "sha256": "ea6d97128066620ca1f7322b1c9f57d671238a0f0fae409307b1a0cfd24b1313"
+    },
+    {
+      "path": "src/Core/tools/LibUsb0Probe.cpp",
+      "sha256": "5820d7ab401d1572c27fbc7c074c19d12d73c362eedc1b50d308fa986116dbd7"
+    },
+    {
+      "path": "src/Core/tools/PipelineSwitchProbe.cpp",
+      "sha256": "5dee923c412e861ed53d2d4287be4a859227fd5f4833c5f887d2666d0424a430"
+    },
+    {
+      "path": "src/Core/tools/UsbConfigurationSwitch.cpp",
+      "sha256": "778ddded41eca9d4ebd2518f57419c77d046a631ff883d0b82fb61a815d81edd"
+    },
+    {
+      "path": "src/WirelessHost/CMakeLists.txt",
+      "sha256": "53ccb16bf4e810eb6bb5e00117cf35ce7f0e2b7ec8474ce9ea4a8d6d047edd48"
+    },
+    {
+      "path": "src/WirelessHost/DlnaRenderer.cpp",
+      "sha256": "764a88e462ce6eacae953fc3a05fe040287ff22e3cea462846bd6cf690de4ed2"
+    },
+    {
+      "path": "src/WirelessHost/DlnaRenderer.h",
+      "sha256": "f4663e4cce6a4d6905992cf8022e4f7537b79f093fcecd4bc0e5695f553b951f"
+    },
+    {
+      "path": "src/WirelessHost/DnsSdAdvertisementPolicy.h",
+      "sha256": "c39f0297da0492ea7dd54b34f3046596cedebeca64ae6482209f90f43e3eb186"
+    },
+    {
+      "path": "src/WirelessHost/DnsSdRegistrationPolicy.h",
+      "sha256": "6fac21facc76d9a864f4fd906c605615a258a03ddc91862a019a4b4fd3cbe23f"
+    },
+    {
+      "path": "src/WirelessHost/DnsSdShim.cpp",
+      "sha256": "c29483c9853a471f6dadbac786e689ac853a0270c0e26b869886c4224a18f830"
+    },
+    {
+      "path": "src/WirelessHost/DnsSdShim.def",
+      "sha256": "d95520832101d38d8cee08a5152385585b5b20581911f02d4378a3b43667aa37"
+    },
+    {
+      "path": "src/WirelessHost/HttpUrl.h",
+      "sha256": "99324fa3f84562be49f0d32243f7b84c6dcb0ca98ab8352aa9df27ea03fa81c7"
+    },
+    {
+      "path": "src/WirelessHost/IpcProtocol.h",
+      "sha256": "62b4f1adab9b424c2c22ef9722e0844463e2fe3f21a5c34f241ff9cf65347363"
+    },
+    {
+      "path": "src/WirelessHost/tests/DnsSdRegistrationPolicyTests.cpp",
+      "sha256": "97f9b5ae0942ac978310254158c611e04cad31e14c6cfc6a1c648abd2c5e03a6"
+    },
+    {
+      "path": "src/WirelessHost/tests/WirelessHostPreflightSmoke.cpp",
+      "sha256": "684ed8429be270a1a8657cf63af64f1d4b91bc4a4bbd715ec505b0bc90dc3b1f"
+    },
+    {
+      "path": "src/WirelessHost/tests/WirelessHostSmoke.cpp",
+      "sha256": "7a2b3d4977e1cb8596ba92632af0f2f444b224c91790b4380ce743f479974112"
+    },
+    {
+      "path": "src/WirelessHost/tests/WirelessHostStub.cpp",
+      "sha256": "326b8cebb665d44c33336794ebcfff10f2fa6ba97fcd5c6a3c4403b6c96a3894"
+    },
+    {
+      "path": "src/WirelessHost/tests/WirelessHostStub.def",
+      "sha256": "62ec77977e1b9dd40048bad7607f3ac8b0a3e0969a37253f1504201c087c2cfd"
+    },
+    {
+      "path": "src/WirelessHost/tests/WirelessReceiverProtocolSmoke.cpp",
+      "sha256": "b841b3f14155f1dac137559e24fc5429440e88ec3f6ae9a0fb8ca4b3fd0b7b1b"
+    },
+    {
+      "path": "src/WirelessHost/WirelessHost.cpp",
+      "sha256": "f8e345a0adec6e6077f7f44f866e1f4c07eb76c466bd3f09c9a8708539a34564"
+    },
+    {
+      "path": "third_party/libusb/bin/x64/libusb-1.0.dll",
+      "sha256": "5072054cb3002ae071f382ad5c2c2b0092d9451c537d0c13444c2b6f968f7251"
+    },
+    {
+      "path": "third_party/libusb/COPYING",
+      "sha256": "319daefe38ebeead3df178e5937898a52d67c0c795f54f1c0bb10ac3b9cffb63"
+    },
+    {
+      "path": "third_party/libusb/include/libusb.h",
+      "sha256": "8c77e192d53960966c42d5f6ef204e3be88c9ff3ca431acdd5c6039689b3fe0b"
+    },
+    {
+      "path": "third_party/libusb/lib/x64/libusb-1.0.lib",
+      "sha256": "821f07f42be6e00e3377b86e40d9eae1e68edc126064016be95bcfaa6f53c29f"
+    },
+    {
+      "path": "third_party/libusb-win32/COPYING_LGPL.txt",
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9"
+    },
+    {
+      "path": "third_party/libusb-win32/include/lusb0_usb.h",
+      "sha256": "60150d04f7900f559ef44578ce6a9e91d41e08a93bdf7802d1e6f093983ba731"
+    },
+    {
+      "path": "third_party/libusb-win32/lib/x64/libusb0-dynamic.lib",
+      "sha256": "8ba146fc1c5f68f13e689af3ce444f8f4621f41a85678659334c8c7c04da0884"
+    },
+    {
+      "path": "third_party/libusb-win32/libusb0.def",
+      "sha256": "2d4ef91c429e11ae15e391e5e863790d5b443a26d141638418205d216277d0d3"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "06b40ca72a685c0c39099e92195c708cbb8f9977521b45cb0098ea4db1ec1b3b"
+    }
+  ],
+  "validation": "native offline fixture tests; no driver operations or physical capture"
+}

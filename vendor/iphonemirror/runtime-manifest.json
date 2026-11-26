@@ -1,0 +1,130 @@
+{
+  "source": "E:\\software\\iphonemirror",
+  "copiedAt": "2026-11-01T19:28:21",
+  "files": [
+    {
+      "path": "airplay2dll.dll",
+      "size": 1169920,
+      "sha256": "4a534dacac5cd36f9aaa6e016db75db899e0678ffb8b0c191cabf230a2002bd9"
+    },
+    {
+      "path": "avcodec-58.dll",
+      "size": 59739648,
+      "sha256": "e785b030667c0f4709ba299cb494d405e58bce6e3035d441832d35715fbadc3c"
+    },
+    {
+      "path": "avutil-56.dll",
+      "size": 893440,
+      "sha256": "33e0a0a733302bbb09456a6e6c4b5036278f0a6d95a0233ff7edeb33b59ee05d"
+    },
+    {
+      "path": "dnssd.dll",
+      "size": 433152,
+      "sha256": "003eeb7ea109df21e62d236e24937971bd9738b6648df81f6effb810524d92bd"
+    },
+    {
+      "path": "iPhoneMirror.WirelessHost.exe",
+      "size": 658944,
+      "sha256": "9d2cb0ffd211abc6175de3a3bcebf3c8c7eea0f3a69ec02996fa8c0359376ca2"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    {
+      "path": "licenses\\LICENSE-FFMPEG-LGPL-2.1.txt",
+      "size": 27028,
+      "sha256": "92a759ec0febde4750821736bbde642a3b835c0604fc81bee62f9e428f86981f"
+    },
+    {
+      "path": "licenses\\LICENSE-MIT.txt",
+      "size": 1087,
+      "sha256": "d56353bd12a62cf0d5a60b856b16dbb048d88bafdf2c992025d7854837de4d77"
+    },
+    {
+      "path": "licenses\\LICENSE-PLAYFAIR-GPL-3.0.md",
+      "size": 34941,
+      "sha256": "0b7cf235e6136b426f00870c3200bac308950973d062a733bdc3fc1eca36fa06"
+    },
+    {
+      "path": "licenses\\NOTICE-FDK-AAC.txt",
+      "size": 4539,
+      "sha256": "d393aa0e9ec2360bda9d8afcde85024bc8ae8ab784e1386ffec2c9bf96607c70"
+    },
+    {
+      "path": "licenses\\SHA256SUMS.txt",
+      "size": 536,
+      "sha256": "70ce0288ce735e5218f332f160d78b68550ed4dce2813c70554944b6281a024d"
+    },
+    {
+      "path": "licenses\\SOURCE.md",
+      "size": 4539,
+      "sha256": "1c8d34924d351abb1abd0fedcf226913e4a01aed8381dfa50ef9364aa1c501a1"
+    },
+    {
+      "path": "msvcp140.dll",
+      "size": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "swresample-3.dll",
+      "size": 432128,
+      "sha256": "bb8defd0517fd12379eddb0b20b0998356bfd36862b6180a9d2315f3e6128117"
+    },
+    {
+      "path": "swscale-5.dll",
+      "size": 568320,
+      "sha256": "db405507989aed9915287c79a34fd6421fc7683a98edebcf4ba370a917eef311"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 8351,
+      "sha256": "06b40ca72a685c0c39099e92195c708cbb8f9977521b45cb0098ea4db1ec1b3b"
+    },
+    {
+      "path": "vcruntime140.dll",
+      "size": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "vcruntime140_1.dll",
+      "size": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "iPhoneMirror.Core.dll",
+      "size": 1241600,
+      "sha256": "12fcac3ab0e2b86dfd46fba76f1992916f55c5ae7e530e2a6b70e1ea68d6bd4f"
+    },
+    {
+      "path": "libusb-1.0.dll",
+      "size": 158720,
+      "sha256": "5072054cb3002ae071f382ad5c2c2b0092d9451c537d0c13444c2b6f968f7251"
+    },
+    {
+      "path": "libusb0.dll",
+      "size": 123552,
+      "sha256": "0cd18719d5701e9cc642fc93a83f13830931d6f29f664fedbdf212bcb7c349bd",
+      "source": "https://github.com/mcuee/libusb-win32/releases/tag/release_1.4.0.2",
+      "version": "1.4.0.2",
+      "systemDriverInstalled": false
+    },
+    {
+      "path": "licenses\\libusb-COPYING.txt",
+      "size": 26940,
+      "sha256": "319daefe38ebeead3df178e5937898a52d67c0c795f54f1c0bb10ac3b9cffb63"
+    },
+    {
+      "path": "licenses\\libusb-win32-COPYING-LGPL.txt",
+      "size": 7816,
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9"
+    },
+    {
+      "path": "iPhoneMirror.UsbConfigurationSwitch.exe",
+      "size": 512000,
+      "sha256": "a8c1e469c371102010adf75c98171ae9980e87483645f25a0c42c48b0e168a88",
+      "source": "native/iphonemirror-core/src/Core/tools/UsbConfigurationSwitch.cpp"
+    }
+  ]
+}

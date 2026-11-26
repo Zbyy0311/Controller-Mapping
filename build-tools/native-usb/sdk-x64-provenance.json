@@ -1,0 +1,13 @@
+{
+  "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/10.0.26100.9457/microsoft.windows.sdk.cpp.x64.10.0.26100.9457.nupkg",
+  "bytes": 52996057,
+  "sha256": "52bd17c63d3b6d268f385c358f34d0eb595b9c1deb3273855abd2ec5c095d132",
+  "sha512": "/jGLVgSrtNwzFgT555FP3YuISYkr+sMoj5KkOwwTk+VlSc9TloEoosYnCxPC3j7GcfSyVF3WDOGTRJc3Vz6QGg==",
+  "filesExtracted": 490,
+  "fileBreakdown": {
+    "c/um/x64": 482,
+    "c/ucrt/x64": 8
+  },
+  "hashSource": "NuGet official registration catalog packageHash (SHA512)",
+  "systemInstallation": false
+}

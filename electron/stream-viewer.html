@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Local Stream</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+    body { display: block; }
+    canvas { display: block; width: 100%; height: 100%; background: #000; }
+  </style>
+</head>
+<body>
+  <canvas id="video" aria-label="Live mirrored video"></canvas>
+  <script>
+    (() => {
+      'use strict';
+
+      const HEADER_BYTES = 48;
+      const VERSION = 1;
+      const BLACK = 0;
+      const VIDEO = 1;
+      const canvas = document.getElementById('video');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
+      if (!gl) return;
+
+      const vertexSource = `
+        attribute vec2 a_position;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = vec2(a_position.x * 0.5 + 0.5, 0.5 - a_position.y * 0.5);
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+      `;
+      const fragmentSource = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform sampler2D u_y;
+        uniform sampler2D u_u;
+        uniform sampler2D u_v;
+        uniform float u_imageAspect;
+        uniform float u_viewAspect;
+        void main() {
+          vec2 uv = v_uv;
+          if (u_viewAspect > u_imageAspect) {
+            uv.x = (v_uv.x - 0.5) * (u_viewAspect / u_imageAspect) + 0.5;
+          } else {
+            uv.y = (v_uv.y - 0.5) * (u_imageAspect / u_viewAspect) + 0.5;
+          }
+          if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+            gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+            return;
+          }
+          float y = texture2D(u_y, uv).r;
+          float u = texture2D(u_u, uv).r - 0.5;
+          float v = texture2D(u_v, uv).r - 0.5;
+          vec3 rgb = vec3(
+            y + 1.5748 * v,
+            y - 0.187324 * u - 0.468124 * v,
+            y + 1.8556 * u
+          );
+          gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          throw new Error('Unable to compile video shader.');
+        }
+        return shader;
+      }
+
+      let program;
+      try {
+        program = gl.createProgram();
+        gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Unable to link video shader.');
+      } catch {
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return;
+      }
+
+      gl.useProgram(program);
+      const vertices = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, 'a_position');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.clearColor(0, 0, 0, 1);
+
+      const planes = [
+        { name: 'u_y', texture: null, width: 0, height: 0, unit: 0 },
+        { name: 'u_u', texture: null, width: 0, height: 0, unit: 1 },
+        { name: 'u_v', texture: null, width: 0, height: 0, unit: 2 },
+      ];
+      const packedRows = [null, null, null];
+      for (const plane of planes) {
+        plane.texture = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + plane.unit);
+        gl.bindTexture(gl.TEXTURE_2D, plane.texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(gl.getUniformLocation(program, plane.name), plane.unit);
+      }
+
+      const imageAspectLocation = gl.getUniformLocation(program, 'u_imageAspect');
+      const viewAspectLocation = gl.getUniformLocation(program, 'u_viewAspect');
+      let currentWidth = 0;
+      let currentHeight = 0;
+      let hasFrame = false;
+      let lastFrameAt = 0;
+      let renderPending = false;
+      const staleTimer = window.setInterval(() => {
+        if (hasFrame && performance.now() - lastFrameAt > 1500) clearVideo();
+      }, 250);
+
+      function draw() {
+        renderPending = false;
+        const width = Math.max(1, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1)));
+        const height = Math.max(1, Math.round(canvas.clientHeight * (window.devicePixelRatio || 1)));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        gl.viewport(0, 0, width, height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        if (!hasFrame || !currentWidth || !currentHeight) return;
+        gl.uniform1f(imageAspectLocation, currentWidth / currentHeight);
+        gl.uniform1f(viewAspectLocation, width / height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function scheduleDraw() {
+        if (renderPending) return;
+        renderPending = true;
+        requestAnimationFrame(draw);
+      }
+
+      function clearVideo() {
+        hasFrame = false;
+        scheduleDraw();
+      }
+
+      function validHeader(view) {
+        if (view.byteLength < HEADER_BYTES
+          || view.getUint8(4) !== VERSION
+          || view.getUint8(5) !== VIDEO) return false;
+        for (let index = 0; index < 4; index += 1) {
+          if (view.getUint8(index) !== 'I420'.charCodeAt(index)) return false;
+        }
+        return true;
+      }
+
+      function receiveFrame(buffer) {
+        if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < HEADER_BYTES) return;
+        const view = new DataView(buffer);
+        for (let index = 0; index < 4; index += 1) {
+          if (view.getUint8(index) !== 'I420'.charCodeAt(index)) return;
+        }
+        if (view.getUint8(4) !== VERSION) return;
+        if (view.getUint8(5) === BLACK) {
+          clearVideo();
+          return;
+        }
+        if (!validHeader(view)) return;
+
+        const width = view.getUint32(16, true);
+        const height = view.getUint32(20, true);
+        const strides = [view.getUint32(24, true), view.getUint32(28, true), view.getUint32(32, true)];
+        const sizes = [view.getUint32(36, true), view.getUint32(40, true), view.getUint32(44, true)];
+        if (!width || !height || width > 8192 || height > 8192) return;
+        const chromaWidth = Math.ceil(width / 2);
+        const chromaHeight = Math.ceil(height / 2);
+        const rowBytes = [width, chromaWidth, chromaWidth];
+        const rowCounts = [height, chromaHeight, chromaHeight];
+        let totalBytes = 0;
+        for (let index = 0; index < 3; index += 1) {
+          if (strides[index] < rowBytes[index] || sizes[index] < strides[index] * rowCounts[index]) return;
+          totalBytes += sizes[index];
+        }
+        if (totalBytes > 64 * 1024 * 1024 || HEADER_BYTES + totalBytes !== buffer.byteLength) return;
+
+        if (currentWidth !== width || currentHeight !== height) {
+          currentWidth = width;
+          currentHeight = height;
+          for (let index = 0; index < 3; index += 1) {
+            const planeWidth = index === 0 ? width : chromaWidth;
+            const planeHeight = index === 0 ? height : chromaHeight;
+            planes[index].width = planeWidth;
+            planes[index].height = planeHeight;
+            gl.activeTexture(gl.TEXTURE0 + planes[index].unit);
+            gl.bindTexture(gl.TEXTURE_2D, planes[index].texture);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, planeWidth, planeHeight, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, null);
+          }
+        }
+
+        let offset = HEADER_BYTES;
+        for (let index = 0; index < 3; index += 1) {
+          const planeHeight = index === 0 ? height : chromaHeight;
+          const planeWidth = index === 0 ? width : chromaWidth;
+          const source = new Uint8Array(buffer, offset, sizes[index]);
+          let bytes;
+          if (strides[index] === planeWidth) {
+            bytes = source.subarray(0, planeWidth * planeHeight);
+          } else {
+            const packedLength = planeWidth * planeHeight;
+            if (!packedRows[index] || packedRows[index].byteLength < packedLength) packedRows[index] = new Uint8Array(packedLength);
+            bytes = packedRows[index].subarray(0, packedLength);
+            for (let row = 0; row < planeHeight; row += 1) {
+              bytes.set(source.subarray(row * strides[index], row * strides[index] + planeWidth), row * planeWidth);
+            }
+          }
+          gl.activeTexture(gl.TEXTURE0 + planes[index].unit);
+          gl.bindTexture(gl.TEXTURE_2D, planes[index].texture);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, planeWidth, planeHeight, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+          offset += sizes[index];
+        }
+        hasFrame = true;
+        lastFrameAt = performance.now();
+        scheduleDraw();
+      }
+
+      let socket;
+      let retryTimer;
+      let stopped = false;
+      function connect() {
+        if (stopped) return;
+        const wsUrl = new URL('ws', window.location.href);
+        wsUrl.protocol = 'ws:';
+        socket = new WebSocket(wsUrl.href);
+        socket.binaryType = 'arraybuffer';
+        socket.onmessage = (event) => receiveFrame(event.data);
+        socket.onclose = () => {
+          clearVideo();
+          if (!stopped) retryTimer = window.setTimeout(connect, 500);
+        };
+        socket.onerror = () => { try { socket.close(); } catch { /* Reconnect on close. */ } };
+      }
+      window.addEventListener('resize', scheduleDraw);
+      window.addEventListener('pagehide', () => {
+        stopped = true;
+        window.clearInterval(staleTimer);
+        if (retryTimer) clearTimeout(retryTimer);
+        if (socket) socket.close();
+      }, { once: true });
+      scheduleDraw();
+      connect();
+    })();
+  </script>
+</body>
+</html>

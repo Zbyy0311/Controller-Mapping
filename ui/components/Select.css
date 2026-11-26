@@ -1,0 +1,31 @@
+.app-select{display:inline-flex;min-width:0;width:100%;vertical-align:middle}
+.select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:38px;padding:9px 12px;border:1px solid #dfe5ef;border-radius:10px;background:#fff;color:#465b79;font-size:12px;font-weight:450;line-height:1.5;text-align:left;cursor:pointer;outline:none;-webkit-app-region:no-drag;transition:border-color .14s,background .14s,box-shadow .14s}
+.select-trigger:hover:not(:disabled){border-color:#bacce8;background:#fbfcff}
+.select-trigger:focus-visible,.select-trigger.is-open{border-color:#83b9ff;box-shadow:0 0 0 3px #007aff14;outline:none}
+.select-trigger.is-placeholder{color:#8e9cb1}
+.select-trigger>svg{flex-shrink:0;color:#8a9bb3;transition:transform .15s,color .15s}
+.select-trigger.is-open>svg{color:#007aff;transform:rotate(180deg)}
+.select-trigger:disabled{color:#8493a9;background:#f5f7fb;border-color:#e7ecf4;opacity:1;cursor:default}
+.select-trigger:disabled>svg{color:#b3becf}
+.select-value{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.select-popup{position:fixed;inset:auto;margin:0;box-sizing:border-box;visibility:hidden;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfd9e7 transparent;padding:6px;border:1px solid #dfe6f1;border-radius:16px;background:#fff;color:#3b4f6e;box-shadow:0 12px 36px #233d6524,0 2px 8px #233d650a;font-family:inherit;font-size:13px;line-height:1.5;color-scheme:light;isolation:isolate;-webkit-app-region:no-drag}
+.select-popup:popover-open{display:block;animation:select-appear .12s ease-out}
+.select-popup::backdrop{background:transparent;pointer-events:none}
+.select-option{display:flex;align-items:center;gap:12px;min-height:40px;margin:2px 0;padding:9px 10px;border-radius:10px;cursor:pointer;user-select:none;outline:none;touch-action:pan-y}
+.select-option.is-active{background:#f0f4fa}
+.select-option[aria-selected=true]{background:#edf4ff;color:#007aff}
+.select-option[aria-selected=true].is-active{background:#e5efff}
+.select-option[aria-disabled=true]{color:#a8b2c1;background:none;cursor:default}
+.select-option-copy{display:flex;flex-direction:column;min-width:0;flex:1;gap:3px}
+.select-option-label{font-size:13px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.select-option-description{font-size:11px;font-weight:400;line-height:1.6;color:#778aa5;overflow-wrap:anywhere}
+.select-option[aria-selected=true] .select-option-description{color:#6c96ce}
+.select-option-check{width:18px;min-width:18px;display:grid;place-items:center;color:#007aff}
+.mirror-quality .app-select{width:246px;max-width:100%}
+.mirror-device-row .app-select,.orientation-section .app-select{width:100%}
+.orientation-section .select-trigger{background:#f8faff;font-size:12px;padding-inline:10px}
+.sampling-settings .app-select{width:210px;max-width:100%}
+.sampling-settings .select-trigger{background:#f8faff}
+@keyframes select-appear{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.mirror-quality .app-select,.sampling-settings .app-select{width:100%}.select-trigger{min-height:39px;font-size:12px}.orientation-section .select-trigger{font-size:11px;padding-inline:8px;gap:6px}.select-option-label{font-size:13px}.select-option{min-height:42px;padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.select-popup:popover-open{animation:none}.select-trigger,.select-trigger>svg{transition:none}}
